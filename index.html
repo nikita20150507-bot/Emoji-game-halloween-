@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Would you rather Halloween </title>
+  <link rel="stylesheet" href="./style.css">
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<section id="menuView" class="view active">
+  <h1 class="brand">Halloween Emoji Game 🎃</h1>
+  <div class="menu-grid">
+    <button id="playBtn" class="menu-card">
+      <div class="title">Play</div>
+      <div class="subtitle">3×3 grid · Go & Story Making</div>
+    </button>
+  </div>
+</section>
+
+<section id="gameView" class="view">
+  <header class="game-top">
+    <div class="left">
+      <button id="backBtn" class="ghost">← Back</button>
+    </div>
+    <div class="right">
+      <button id="bwBtn" class="ghost" aria-pressed="false">Black & White</button>
+      <button id="guideBtn" class="ghost">Teacher’s Guide</button>
+    </div>
+  </header>
+
+  <h1 class="brand">Halloween Emoji Game 🎃</h1>
+  <p class="task">Name the emoji as fast as you can!</p>
+
+  <section class="controls">
+    <button id="goBtn" class="primary">Go</button>
+    <button id="manualBtn" class="primary">Story Making Mode</button>
+  </section>
+
+  <main class="layout">
+    <div id="board" class="board" aria-label="Emoji grid"></div>
+  </main>
+</section>
+
+<!-- Guide Modal -->
+<div id="guideModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="guideTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="guideTitle">Teacher’s Guide</h2>
+      <button id="guideClose" class="ghost">✕</button>
+    </div>
+    <div class="modal-body">
+      <h3>Modes</h3>
+      <ul>
+        <li><b>Go</b>: An emoji lights up in a random empty cell every 2 seconds until all 9 are filled. Students quickly name each emoji. Tap a cell to mark it green with a ✓ (tap again to unmark).</li>
+        <li><b>Story Making Mode</b>: The grid is empty. Tap a cell to place a random emoji; tap again to clear it. Use the emojis to create a sentence or a chain story (round-robin in a group).</li>
+      </ul>
+      <p>Tip: Use Black & White for print-friendly look — emojis remain color.</p>
+    </div>
+  </div>
+</div>
+<!-- partial -->
+  <script  src="./script.js"></script>
+
+</body>
+</html>

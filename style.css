@@ -1,0 +1,66 @@
+*{box-sizing:border-box}
+:root{
+  --bg:#0c0f14; --ink:#eaf1ff; --panel:#121722; --edge:#2a2f3a;
+  --accent:#ff5bd7;
+  --cell:clamp(84px,18vw,120px);
+  --gap:12px;
+}
+html,body{height:100%}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+
+.view{display:none;max-width:980px;margin:0 auto;padding:18px}
+.view.active{display:block}
+
+.brand{text-align:center;margin:.4rem 0 1rem;
+  font-size:clamp(28px,6vw,48px);font-weight:800;
+  text-shadow:0 0 14px rgba(255,91,215,.35)}
+.task{text-align:center;margin:.2rem 0 1.2rem;opacity:.95}
+
+.game-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+button{cursor:pointer;border:1px solid var(--edge);border-radius:.8rem;padding:.6rem 1rem;background:#1a2132;color:var(--ink);transition:.15s}
+button.primary{border-color:var(--accent);background:var(--accent);color:#000;font-weight:700}
+button.ghost{background:transparent}
+button:disabled{opacity:.6;cursor:default}
+
+.menu-grid{display:grid;gap:18px;max-width:360px;margin:22px auto}
+.menu-card{padding:38px;border-radius:16px;border:2px solid var(--edge);background:var(--panel);text-align:center}
+.menu-card .title{font-size:clamp(22px,5vw,34px)}
+.menu-card .subtitle{opacity:.85;margin-top:6px}
+
+.controls{display:flex;justify-content:center;gap:12px;margin:10px 0 14px}
+
+.layout{display:flex;justify-content:center}
+
+.board{
+  display:grid;
+  grid-template-columns:repeat(3,var(--cell));
+  grid-auto-rows:var(--cell);           /* фиксируем высоту строк */
+  gap:var(--gap);
+  justify-content:center;
+}
+
+.cell{
+  width:var(--cell); height:var(--cell); padding:0; margin:0;
+  border:2px solid var(--edge); border-radius:12px;
+  background:var(--panel);
+  display:flex; align-items:center; justify-content:center;
+  font-size:calc(var(--cell)*0.54);
+  position:relative; user-select:none;
+}
+.cell.checked{border-color:#00ff88; box-shadow:0 0 10px rgba(0,255,136,.25)}
+.cell.checked::after{content:"✔"; position:absolute; bottom:6px; right:8px; font-size:18px; color:#00ff88}
+
+.modal{position:fixed; inset:0; display:none; align-items:center; justify-content:center;
+  background:rgba(6,8,12,.6); backdrop-filter:blur(4px); z-index:50}
+.modal.show{display:flex}
+.modal-card{width:min(92vw,720px); background:linear-gradient(180deg,#141b2a,#0e1422);
+  color:var(--ink); border:1px solid #2a2f3a; border-radius:16px; padding:16px}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+
+/* Black & White — интерфейс ч/б, ЭМОДЗИ остаются цветными */
+body.bw{background:#fff;color:#000}
+body.bw .brand, body.bw .task{color:#000;text-shadow:none}
+body.bw .menu-card, body.bw .modal-card{background:#fff;color:#000;border-color:#000}
+body.bw .cell{background:#fff;border-color:#000}
+body.bw button{background:#fff;color:#000;border-color:#000;box-shadow:none}
+body.bw .primary{background:#000;color:#fff}
